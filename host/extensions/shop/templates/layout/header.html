@@ -1,0 +1,17 @@
+<header>
+    <nav>
+        <ul>
+            <li><a href="{{ base_path }}/">{{ site_name }}</a></li>
+            {% for category in categories %}
+            <li><a href="{{ base_path }}{{ category.path }}">{{ category.name }}</a></li>
+            {% endfor %}
+        </ul>
+    </nav>
+    <nav>
+        <ul>
+            <li>
+                <a href="{{ base_path }}/cart">cart (<span id="cart-count">0</span>)</a>
+            </li>
+        </ul>
+    </nav>
+</header>

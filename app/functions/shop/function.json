@@ -1,0 +1,18 @@
+{
+  "name": "shop",
+  "bindgen": "v1-rust",
+  "toolchain": "rust",
+  "input": "Void",
+  "output": "Blob",
+  "access": [
+    {
+      "Extension": {
+        "name": "shop",
+        "ops": [
+          "setup",
+          "route"
+        ]
+      }
+    }
+  ]
+}

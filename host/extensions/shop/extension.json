@@ -1,0 +1,38 @@
+{
+  "name": "shop",
+  "bindgen": "v1-rust",
+  "toolchain": "rust",
+  "ops": {
+    "setup": {
+      "id": 0,
+      "input": "Json",
+      "output": "Void"
+    },
+    "route": {
+      "id": 1,
+      "input": {
+        "Object": {
+          "name": "shop_route_input",
+          "fields": [
+            {
+              "idx": 0,
+              "name": "path",
+              "kind": "String"
+            },
+            {
+              "idx": 1,
+              "name": "method",
+              "kind": "String"
+            },
+            {
+              "idx": 2,
+              "name": "body",
+              "kind": "Json"
+            }
+          ]
+        }
+      },
+      "output": "Blob"
+    }
+  }
+}

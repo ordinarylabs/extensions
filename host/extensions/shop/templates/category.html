@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+{% include "layout/head.html" %}
+<body>
+{% include "layout/header.html" %}
+<main>
+    <h1>{{ category.name }}</h1>
+
+    <section class="cards">
+        {% for product in category.products %}
+        <div class="card">
+            <a href="{{ base_path }}{{ product.path }}">
+                <img src="{{ base_path }}{{ product.image.path }}" alt="{{ product.image.alt }}"/>
+                <i>{{ product.name }}</i>
+                <strong>${{ product.price }}</strong>
+                <p>{{ product.description }}</p>
+            </a>
+            <button class="add-to-cart" data-product-id="{{ product.id }}">add to cart</button>
+        </div>
+        {% endfor %}
+    </section>
+</main>
+{% include "layout/footer.html" %}
+</body>
+</html>

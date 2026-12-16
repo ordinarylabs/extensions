@@ -1,0 +1,93 @@
+{
+  "domain": "host.ordinary.local",
+  "tls": {
+    "source": "SelfSigned",
+    "protocols": [
+      "h2",
+      "http/1.1"
+    ]
+  },
+  "logging": {
+    "server": {
+      "level": "Info",
+      "sizes": true,
+      "stdio": true,
+      "stdio_fmt": "Concise",
+      "ips": true,
+      "headers": true
+    }
+  },
+  "http_port": 8080,
+  "https_port": 8443,
+  "console": true,
+  "extensions": [
+    {
+      "ref": "extensions/shop/extension.json",
+      "apps": {
+        "allow": ["app.ordinary.local"]
+      }
+    }
+  ],
+  "limits": {
+    "app_domains": [
+      "ordinary.local"
+    ],
+    "privileged_domains": [],
+    "tls": {
+      "source": [
+        "Acme",
+        "Secrets",
+        "SelfSigned"
+      ]
+    },
+    "proxy": {
+      "count": 255,
+      "disallowed_targets": []
+    },
+    "middleware": {
+      "count": 65535,
+      "disallowed_endpoints": []
+    },
+    "function": {
+      "count": 255,
+      "max_timeout": 10
+    },
+    "auth": {},
+    "monitor": {},
+    "storage": {
+      "max_storage": 20000000000,
+      "max_app_storage": 50000000,
+      "assets": {
+        "allowed_extensions": [
+          "*"
+        ],
+        "max_store_size": 100000000,
+        "max_asset_size": 1500000
+      },
+      "artifact": {
+        "max_store_size": 25000000,
+        "max_artifact_size": 15000000
+      },
+      "cache": {
+        "max_size_range": [
+          1000000,
+          10000000
+        ],
+        "max_count_range": [
+          100,
+          500
+        ]
+      },
+      "database": {
+        "max_model_definitions": 255,
+        "max_model_fields": 255,
+        "max_item_size": 400000,
+        "max_field_size": 100000
+      },
+      "secrets": {
+        "max_count": 225,
+        "max_size": 2000
+      }
+    }
+  }
+}

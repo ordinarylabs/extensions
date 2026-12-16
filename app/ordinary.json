@@ -1,0 +1,63 @@
+{
+  "version": "0.1.0",
+  "hosts": {
+    "host.ordinary.local": {
+      "domain": "app.ordinary.local",
+      "http_port": 8080,
+      "https_port": 8443,
+      "tls": {
+        "source": "SelfSigned",
+        "protocols": [
+          "h2",
+          "http/1.1"
+        ]
+      }
+    }
+  },
+  "client_events": true,
+  "extensions": {
+    "shop": {
+      "registry": "host.ordinary.local",
+      "ops": [
+        "setup",
+        "route"
+      ]
+    }
+  },
+  "http": {
+    "routes": [
+      {
+        "function": "shop",
+        "path": "/shop/{*path}",
+        "method": "GET"
+      },
+      {
+        "function": "shop",
+        "path": "/shop/",
+        "method": "GET"
+      },
+      {
+        "function": "shop",
+        "path": "/shop",
+        "method": "GET"
+      },
+      {
+        "function": "shop",
+        "path": "/shop/{*path}",
+        "method": "POST"
+      }
+    ]
+  },
+  "storage_size": 5000000,
+  "logging": {
+    "server": {
+      "level": "Info",
+      "stdio": true
+    }
+  },
+  "functions": [
+    {
+      "ref": "functions/shop/function.json"
+    }
+  ]
+}

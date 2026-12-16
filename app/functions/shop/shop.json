@@ -1,0 +1,72 @@
+{
+  "name": "ordinary.shop",
+  "base_path": "/shop",
+  "categories": [
+    {
+      "name": "stickers",
+      "path": "/stickers",
+      "products": [
+        {
+          "id": "stickers_1",
+          "name": "sticker 1",
+          "path": "/stickers/1",
+          "price": 1000000,
+          "description": "sup, this is a description.",
+          "image": {
+            "path": "/favicon.svg",
+            "alt": "placeholder"
+          }
+        },
+        {
+          "id": "stickers_2",
+          "name": "sticker 2",
+          "path": "/stickers/2",
+          "price": 1000000,
+          "description": "sup, this is a description.",
+          "image": {
+            "path": "/favicon.svg",
+            "alt": "placeholder"
+          }
+        }
+      ]
+    },
+    {
+      "name": "shirts",
+      "path": "/shirts",
+      "products": [
+        {
+          "id": "shirts_1",
+          "name": "shirt 1",
+          "path": "/shirts/1",
+          "price": 1000000,
+          "description": "sup, this is a description.",
+          "image": {
+            "path": "/favicon.svg",
+            "alt": "placeholder"
+          }
+        },
+        {
+          "id": "shirts_2",
+          "name": "shirt 2",
+          "path": "/shirts/2",
+          "price": 1000000,
+          "description": "sup, this is a description.",
+          "image": {
+            "path": "/favicon.svg",
+            "alt": "placeholder"
+          }
+        }
+      ]
+    },
+    {
+      "name": "hats",
+      "path": "/hats",
+      "products": []
+    },
+    {
+      "name": "mugs",
+      "path": "/mugs",
+      "products": []
+    }
+  ]
+}

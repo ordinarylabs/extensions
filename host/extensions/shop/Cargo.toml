@@ -1,0 +1,28 @@
+# Copyright (C) 2026 The Ordinary Authors.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+
+[package]
+name = "shop-extension"
+publish = false
+
+version.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+askama.workspace = true
+wit-bindgen.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+simd-json.workspace = true
+
+[lib]
+name = "extension" # must stay set to "extension"
+crate-type = ["cdylib"]
+
+[lints]
+workspace = true
