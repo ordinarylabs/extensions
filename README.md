@@ -16,10 +16,10 @@ add the following rules to `/etc/hosts`:
 make sure `ordinary` and `ordinaryd` are installed. run the following:
 
 ```sh
-## run anytime changes are made to the host
+## run anytime changes are made to the host/extensions
 ordinary host build -p host -fv && ordinary host deploy -p host -lv
 
-## run anytime changes are made to the app
+## run anytime changes are made to the app/functions
 ordinary app build -p app -fv && ordinary app deploy -p app -lv
 ```
 
