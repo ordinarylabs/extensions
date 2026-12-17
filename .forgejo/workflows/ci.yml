@@ -12,11 +12,21 @@ jobs:
     steps:
       - name: checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
-      - name: build
+      - name: install ordinary CLI
         run: |
           set -x
           cargo install ordinary --git  https://code.idiomize.com/ordinarylabs/ordinary.git --debug
-          rustup target add wasm32-wasip2
+      - name: ordinary doctor
+        run: |
+          set -x
+          ordinary doctor --fix rust
+      - name: build host (extensions)
+        run: |
+          set -x
           ordinary host build -p host -fv
           ordinary host deploy -p host -lv
+      - name: build app (functions)
+        run: |
+          set -x
           ordinary app build -p app -fv
+          ordinary app deploy -p app -lv
