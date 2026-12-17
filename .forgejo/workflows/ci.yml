@@ -16,6 +16,7 @@ jobs:
         run: |
           set -x
           cargo install ordinary --git  https://code.idiomize.com/ordinarylabs/ordinary.git --debug
+          rustup target add wasm32-wasip2
           ordinary host build -p host -fv
           ordinary host deploy -p host -lv
           ordinary app build -p app -fv
