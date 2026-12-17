@@ -19,7 +19,7 @@ jobs:
       - name: ordinary doctor
         run: |
           set -x
-          ordinary doctor --fix rust
+          ordinary doctor --fix rust,wasm -v
       - name: build host (extensions)
         run: |
           set -x
