@@ -10,6 +10,7 @@ use crate::templates::{
 use crate::{BASE_PATH, CATEGORIES, CATEGORIES_ROUTE_MAP, PRODUCTS_ROUTE_MAP, SITE_NAME};
 use askama::Template;
 
+#[expect(clippy::too_many_lines)]
 pub fn get(path: &str) -> Result<(guest::types::RouteOutput, Code, Metadata), String> {
     match path {
         "/favicon.svg" => {

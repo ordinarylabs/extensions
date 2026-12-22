@@ -2,6 +2,9 @@
 //
 // SPDX-License-Identifier: BSD-3-Clause
 
+#![warn(clippy::all, clippy::pedantic)]
+#![expect(clippy::same_length_and_capacity)]
+
 wit_bindgen::generate!({
     path: ".ordinary/shop/wit",
     world: "ordinary:function/component",

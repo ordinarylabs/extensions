@@ -2,6 +2,9 @@
 //
 // SPDX-License-Identifier: BSD-3-Clause
 
+#![warn(clippy::all, clippy::pedantic)]
+#![expect(clippy::same_length_and_capacity, clippy::missing_errors_doc)]
+
 pub mod admin;
 mod config;
 pub mod handlers;
@@ -44,7 +47,7 @@ struct Component;
 impl Guest for Component {
     fn admin(ctx: Ctx, perms: Option<Vec<u8>>) -> Result<(Body, Code, Metadata), String> {
         match ctx.req().method() {
-            Method::Get => admin::get(ctx, perms),
+            Method::Get => admin::get(&ctx, perms.as_ref()),
             _ => Ok((
                 b"not found".to_vec(),
                 404,
@@ -71,14 +74,14 @@ impl Guest for Component {
 
         for category in &shop.categories {
             for product in &category.products {
-                products_route_map.insert(product.path.to_string(), product.clone());
+                products_route_map.insert(product.path.clone(), product.clone());
             }
 
-            categories_route_map.insert(category.path.to_string(), category.clone());
+            categories_route_map.insert(category.path.clone(), category.clone());
         }
 
         let mut categories = CATEGORIES.write();
-        *categories = shop.categories.clone();
+        (*categories).clone_from(&shop.categories);
 
         Ok((Void, 0, vec![]))
     }

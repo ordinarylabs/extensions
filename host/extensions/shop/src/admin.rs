@@ -10,7 +10,7 @@ use askama::Template;
 const ADMIN_JS: &[u8] = include_bytes!("../templates/admin/main.js");
 const ADMIN_CSS: &[u8] = include_bytes!("../templates/admin/styles.css");
 
-pub fn get(ctx: Ctx, perms: Option<Vec<u8>>) -> Result<(Body, Code, Metadata), String> {
+pub fn get(ctx: &Ctx, perms: Option<&Vec<u8>>) -> Result<(Body, Code, Metadata), String> {
     match ctx.req().path().raw().as_str() {
         "/" | "/index" | "/index.html" => {
             if perms.is_none() {
@@ -56,7 +56,7 @@ pub fn get(ctx: Ctx, perms: Option<Vec<u8>>) -> Result<(Body, Code, Metadata), S
             vec![("content-type".into(), "application/json".into())],
         )),
         _ => Ok((
-            br#"not found"#.to_vec(),
+            br"not found".to_vec(),
             404,
             vec![("content-type".into(), "text/plain".into())],
         )),
