@@ -1,8 +1,10 @@
-# extensions
+# EXTENSIONS
 
 home of some `ordinary` host extensions.
 
-## setup
+[![made by hand](./made-by-hand.svg)](https://codeberg.org/ordinarylabs/Ordinary/src/branch/main/CONTRIBUTING.md#ai-policy)
+
+## Setup
 
 add the following rules to `/etc/hosts`:
 
@@ -41,7 +43,7 @@ ordinary host accounts invite app.ordinary.local --account app --perms admin -vv
 with the generated invite token enter creds to register at: <https://host.ordinary.local:8443/register>. save the QR and
 recovery codes in a password manager.
 
-## making changes
+## Making Changes
 
 ```sh
 ## run anytime changes are made to the host/extensions
@@ -54,8 +56,53 @@ ordinary app build -p app -fv && ordinary app deploy -p app -lv
 ordinaryd app -p app
 ```
 
-## running
+## Running
 
 ```sh
 ordinaryd host -p host
 ```
+
+## Contributing
+
+Ordinary is **open-source software** licensed under the **BSD-3-Clause**.
+We welcome contributions and help from anyone who wants to improve the
+project.
+
+Please refer to our [
+`CODE_OF_CONDUCT.md`](https://codeberg.org/ordinarylabs/code-of-conduct/src/branch/main/CODE_OF_CONDUCT.md)
+and [`CONTRIBUTING.md`](https://codeberg.org/ordinarylabs/extensions/src/branch/main/CONTRIBUTING.md) as you're getting
+started.
+
+See also: our ['AI' policy](https://codeberg.org/ordinarylabs/extensions/src/branch/main/CONTRIBUTING.md#ai-policy).
+
+_It is assumed that unless stated otherwise all submissions/contributions are licensed under the [
+`BSD-3-Clause`](https://codeberg.org/ordinarylabs/Ordinary/src/branch/main/LICENSE)_
+
+## Mirrors
+
+These additional mirrors are provided for convenience in the case that the primary forge is down or some property
+of your system expects that you primarily engage with a specific forge.
+
+Currently, only the [Codeberg](https://codeberg.org/ordinarylabs/extensions) mirror is monitored for new issues and pull
+requests.
+
+- [Codeberg](https://codeberg.org/ordinarylabs/ordinary)
+- [tangled](https://tangled.org/ordinarylabs.tngl.sh/ordinary)
+- [GitLab](https://gitlab.com/ordinarylabs/ordinary)
+- [GitHub](https://github.com/ordinarylabs/ordinary)
+
+## Social
+
+- Mastodon: <a rel="me" href="https://ordinary.so/@ordinary">@ordinary</a>
+
+## License
+
+Copyright 2026 The Ordinary Authors
+
+Licensed under [`BSD-3-Clause`](https://codeberg.org/ordinarylabs/Ordinary/src/branch/main/LICENSE)
+
+## Security
+
+THIS CODE HAS NOT BEEN AUDITED OR REVIEWED. USE AT YOUR OWN RISK.
+
+Refer to the [SECURITY.md](https://codeberg.org/ordinarylabs/extensions/src/branch/main/SECURITY.md).
