@@ -49,6 +49,9 @@ ordinary host build -p host -fv && ordinary host deploy -p host -lv
 
 ## run anytime changes are made to the app/functions
 ordinary app build -p app -fv && ordinary app deploy -p app -lv
+
+## if changes are made to app assets
+ordinaryd app -p app
 ```
 
 ## running

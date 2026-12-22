@@ -14,7 +14,20 @@
       }
     }
   },
+  "storage_size": 5000000,
+  "logging": {
+    "server": {
+      "level": "Info",
+      "stdio": true
+    }
+  },
   "client_events": true,
+  "assets": {
+    "dir_path": "assets",
+    "base_route": "/",
+    "append_index_html": true,
+    "minify_html": true
+  },
   "extensions": {
     "shop": {
       "registry": "host.ordinary.local",
@@ -47,13 +60,6 @@
         "method": "POST"
       }
     ]
-  },
-  "storage_size": 5000000,
-  "logging": {
-    "server": {
-      "level": "Info",
-      "stdio": true
-    }
   },
   "functions": [
     {
