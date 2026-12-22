@@ -14,12 +14,6 @@ jobs:
     steps:
       - name: checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
-      - name: install clippy
-        run: rustup component add clippy
-      - name: lint
-        run: cargo clippy
-      - name: format
-        run: cargo fmt --all --check
       - name: install ordinary CLI
         run: |
           set -x
@@ -38,3 +32,9 @@ jobs:
           set -x
           ordinary app build -p app -fv
           ordinary app deploy -p app -lv
+      - name: install clippy
+        run: rustup component add clippy
+      - name: lint
+        run: cargo clippy
+      - name: format
+        run: cargo fmt --all --check
