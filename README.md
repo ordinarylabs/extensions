@@ -86,10 +86,10 @@ of your system expects that you primarily engage with a specific forge.
 Currently, only the [Codeberg](https://codeberg.org/ordinarylabs/extensions) mirror is monitored for new issues and pull
 requests.
 
-- [Codeberg](https://codeberg.org/ordinarylabs/ordinary)
-- [tangled](https://tangled.org/ordinarylabs.tngl.sh/ordinary)
-- [GitLab](https://gitlab.com/ordinarylabs/ordinary)
-- [GitHub](https://github.com/ordinarylabs/ordinary)
+- [Codeberg](https://codeberg.org/ordinarylabs/extensions)
+- [tangled](https://tangled.org/ordinarylabs.tngl.sh/extensions)
+- [GitLab](https://gitlab.com/ordinarylabs/extensions)
+- [GitHub](https://github.com/ordinarylabs/extensions)
 
 ## Social
 
