@@ -32,9 +32,15 @@ jobs:
           set -x
           ordinary app build -p app -fv
           ordinary app deploy -p app -lv
-      - name: add clippy and rustfmt
-        run: rustup component add clippy rustfmt
+      - name: add clippy and fmt
+        run: |
+          set -x
+          rustup component add clippy rustfmt
       - name: lint
-        run: cargo clippy
+        run: |
+          set -x
+          cargo clippy
       - name: format
-        run: cargo fmt --all --check
+        run: |
+          set -x
+          cargo fmt --all --check
