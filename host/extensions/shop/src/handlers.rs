@@ -5,7 +5,7 @@
 use crate::ordinary::guest;
 use crate::ordinary::host::types::{Code, Metadata};
 use crate::templates::{
-    CartHtmlTemplate, CategoryHtmlTemplate, IndexHtmlTemplate, ProductHtmlTemplate,
+    CartHtmlTemplate, CategoryHtmlTemplate, IndexHtmlTemplate, MainJsTemplate, ProductHtmlTemplate,
 };
 use crate::{BASE_PATH, CATEGORIES, CATEGORIES_ROUTE_MAP, PRODUCTS_ROUTE_MAP, SITE_NAME};
 use askama::Template;
@@ -32,10 +32,19 @@ pub fn get(path: &str) -> Result<(guest::types::RouteOutput, Code, Metadata), St
             ))
         }
         "/main.js" => {
-            const MAIN_JS: &[u8] = include_bytes!("../main.js");
+            let base_path = BASE_PATH.read();
+
+            let template = MainJsTemplate {
+                base_path: base_path.as_str(),
+            };
+
+            let mut content = vec![];
+            template
+                .write_into(&mut content)
+                .map_err(|err| err.to_string())?;
 
             Ok((
-                MAIN_JS.to_vec(),
+                content,
                 200,
                 vec![("content-type".into(), "text/javascript".into())],
             ))

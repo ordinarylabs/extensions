@@ -13,6 +13,12 @@ pub struct AdminIndexHtmlTemplate<'a> {
 }
 
 #[derive(Template)]
+#[template(path = "main.js")]
+pub struct MainJsTemplate<'a> {
+    pub base_path: &'a str,
+}
+
+#[derive(Template)]
 #[template(path = "index.html")]
 pub struct IndexHtmlTemplate<'a> {
     pub base_path: &'a str,

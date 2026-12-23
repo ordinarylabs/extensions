@@ -4,6 +4,7 @@
 
 import {px, events} from "/.ordinary/v1/js";
 
+const BASE_PATH = "{{ base_path }}";
 const ORDINARY_SHOP_CART_ITEMS = "ORDINARY_SHOP_CART_ITEMS";
 
 px();
@@ -53,7 +54,7 @@ async function init() {
 
     if (checkoutButton) {
         checkoutButton.addEventListener("click", async () => {
-            const res = await fetch("/checkout", {
+            const res = await fetch(`${BASE_PATH}/checkout`, {
                 method: "POST",
                 body: JSON.stringify({test: "hello"}),
             });
